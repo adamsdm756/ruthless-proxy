@@ -4,25 +4,22 @@ import { createProxyMiddleware } from "http-proxy-middleware";
 
 const app = express();
 
-// 💀 Kill all CORS restrictions
 app.use(cors());
 
-// ✅ Correct RunPod Ollama endpoint (no slash, correct port)
-const TARGET = "https://wlxeu7erob0udp-11434.proxy.runpod.net:11434";
+// ✅ Correct RunPod endpoint (no port, no slash!)
+const TARGET = "https://wxeu7erob0udp-11434.proxy.runpod.net";
 
 app.use(
   "/api",
   createProxyMiddleware({
     target: TARGET,
     changeOrigin: true,
-    secure: false, // <── 🧠 THIS FIXES blank responses (ignore SSL)
-    ws: true,      // <── allows streaming responses
-    pathRewrite: {
-      "^/api": "", // <── correct rewrite (no broken paths)
-    },
+    secure: false,
+    ws: true,
+    pathRewrite: { "^/api": "" },
   })
 );
 
 app.listen(8080, "0.0.0.0", () => {
-  console.log("🔥 CORS-Free Proxy Running → http://localhost:8080/api");
+  console.log("✅ CORS-free proxy running on port 8080");
 });
